@@ -3,11 +3,6 @@
 
 package multierror
 
-import (
-	"errors"
-	"fmt"
-)
-
 // Error is an error type to track multiple errors. This is used to
 // accumulate errors in cases and return them as a single "error".
 type Error struct {
@@ -16,12 +11,8 @@ type Error struct {
 }
 
 func (e *Error) Error() string {
-	fn := e.ErrorFormat
-	if fn == nil {
-		fn = ListFormatFunc
-	}
-
-	return fn(e.Errors)
+	var _ = "STUB: not implemented"
+	return ""
 }
 
 // ErrorOrNil returns an error interface if this Error represents
@@ -29,18 +20,13 @@ func (e *Error) Error() string {
 // function is useful at the end of accumulation to make sure that the value
 // returned represents the existence of errors.
 func (e *Error) ErrorOrNil() error {
-	if e == nil {
-		return nil
-	}
-	if len(e.Errors) == 0 {
-		return nil
-	}
-
-	return e
+	var _ = "STUB: not implemented"
+	return nil
 }
 
 func (e *Error) GoString() string {
-	return fmt.Sprintf("*%#v", *e)
+	var _ = "STUB: not implemented"
+	return ""
 }
 
 // WrappedErrors returns the list of errors that this Error is wrapping. It is
@@ -51,10 +37,8 @@ func (e *Error) GoString() string {
 // Errors field directly, this function also checks if the multierror is nil to
 // prevent a null-pointer panic. It satisfies the errwrap.Wrapper interface.
 func (e *Error) WrappedErrors() []error {
-	if e == nil {
-		return nil
-	}
-	return e.Errors
+	var _ = "STUB: not implemented"
+	return nil
 }
 
 // Unwrap returns an error from Error (or nil if there are no errors).
@@ -69,20 +53,8 @@ func (e *Error) WrappedErrors() []error {
 // to this error after calling Unwrap will not be available until a new
 // Unwrap is called on the multierror.Error.
 func (e *Error) Unwrap() error {
-	// If we have no errors then we do nothing
-	if e == nil || len(e.Errors) == 0 {
-		return nil
-	}
-
-	// If we have exactly one error, we can just return that directly.
-	if len(e.Errors) == 1 {
-		return e.Errors[0]
-	}
-
-	// Shallow copy the slice
-	errs := make([]error, len(e.Errors))
-	copy(errs, e.Errors)
-	return chain(errs)
+	var _ = "STUB: not implemented"
+	return nil
 }
 
 // chain implements the interfaces necessary for errors.Is/As/Unwrap to
@@ -100,25 +72,25 @@ type chain []error
 
 // Error implements the error interface
 func (e chain) Error() string {
-	return e[0].Error()
+	var _ = "STUB: not implemented"
+	return ""
 }
 
 // Unwrap implements errors.Unwrap by returning the next error in the
 // chain or nil if there are no more errors.
 func (e chain) Unwrap() error {
-	if len(e) == 1 {
-		return nil
-	}
-
-	return e[1:]
+	var _ = "STUB: not implemented"
+	return nil
 }
 
 // As implements errors.As by attempting to map to the current value.
 func (e chain) As(target interface{}) bool {
-	return errors.As(e[0], target)
+	var _ = "STUB: not implemented"
+	return false
 }
 
 // Is implements errors.Is by comparing the current value directly.
 func (e chain) Is(target error) bool {
-	return errors.Is(e[0], target)
+	var _ = "STUB: not implemented"
+	return false
 }
